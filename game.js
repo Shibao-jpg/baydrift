@@ -628,8 +628,16 @@ onkeydown = (e) => {
   if (k == "KeyC") {
     resumeCode = active
     if (active) pause()
-    $("code").textContent = $("logic").textContent
+    $("code").textContent = "ソースコードを読み込んでいます…"
     $("source").showModal()
+    fetch("game.js").then((response) => {
+      if (!response.ok) throw new Error("source unavailable")
+      return response.text()
+    }).then((source) => {
+      $("code").textContent = source
+    }).catch(() => {
+      $("code").textContent = "game.js を直接開くとソースコードを確認できます。"
+    })
     return
   }
   if (!active) {
